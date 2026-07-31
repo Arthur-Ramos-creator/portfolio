@@ -1,4 +1,5 @@
 const githubUser = "Arthur-Ramos-creator";
+const excludedRepoNames = new Set(["portfolio"]);
 
 const projectOverrides = {
   kascasefolhas: {
@@ -370,7 +371,14 @@ async function fetchProjects() {
 
   const repos = await response.json();
 
-  const filteredRepos = repos.filter((repo) => !repo.fork && !repo.archived).slice(0, 6);
+  const filteredRepos = repos
+    .filter(
+      (repo) =>
+        !repo.fork &&
+        !repo.archived &&
+        !excludedRepoNames.has(repo.name.trim().toLowerCase())
+    )
+    .slice(0, 6);
 
   const projects = await Promise.all(
     filteredRepos.map(async (repo) => {

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="faviconTitle">
+  <title id="faviconTitle">AR favicon</title>
+  <defs>
+    <linearGradient id="bg" x1="8" x2="56" y1="8" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5b6f88" />
+      <stop offset="1" stop-color="#aebdcb" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bg)" />
+  <path d="M20 46 27.4 18h9.3L44 46h-6.6l-1.3-5.5h-8.3L26.4 46H20Zm9.1-11h5.8L32 22.8 29.1 35Z" fill="#ffffff" />
+  <path d="M46 46h-6.7l-4.9-8.5 5.7-2.1c1.3-.5 2.2-1.2 2.7-2.1.5-.9.8-1.9.8-3.1 0-2-.7-3.6-2.1-4.8-1.4-1.2-3.4-1.8-5.9-1.8H25v5.3h10.1c1 0 1.8.2 2.3.7.5.5.8 1.1.8 1.9 0 .8-.3 1.5-.8 2-.5.5-1.3.7-2.3.7H25V46h-5.9V18h16.6c4.1 0 7.4 1 9.7 3.1 2.3 2.1 3.5 4.8 3.5 8.2 0 2.3-.5 4.3-1.6 5.9-1.1 1.6-2.5 2.9-4.4 3.7L46 46Z" fill="#ffffff" opacity="0.96" />
+</svg>

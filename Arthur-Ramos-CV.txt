@@ -1,0 +1,21 @@
+Arthur Ramos
+Desenvolvedor Front-end / Back-end
+
+Resumo
+Profissional em desenvolvimento constante, com foco em interfaces modernas,
+responsividade, organização visual e soluções web objetivas.
+
+Contato
+GitHub: https://github.com/Arthur-Ramos-creator
+LinkedIn: https://www.linkedin.com/in/arthur-da-silva-ramos-b65a07265/
+WhatsApp: https://wa.me/5527995109883
+E-mail: arthursilvaramos9@gmail.com
+
+Destaques
+- Interesse contínuo em aprofundar fundamentos e boas práticas.
+- Projetos publicados com HTML, CSS e JavaScript.
+- Atenção a experiência do usuário, clareza visual e adaptação responsiva.
+
+Projetos
+- Kasca & Folhas: https://kascasefolhas.netlify.app/
+- Repositórios públicos: https://github.com/Arthur-Ramos-creator?tab=repositories

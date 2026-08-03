@@ -1,19 +1,38 @@
 const githubUser = "Arthur-Ramos-creator";
-const excludedRepoNames = new Set(["portfolio"]);
 
 const projectOverrides = {
   kascasefolhas: {
     summary:
       "Catálogo digital de temperos com visual responsivo, organização de produtos e finalização orientada para WhatsApp.",
     liveUrl: "https://kascasefolhas.netlify.app/",
-    accent: "#b7c7d6",
+    accent: "#22d3ee",
     topic: "Catálogo web",
   },
   "lista-de-afazeres": {
     summary:
-      "Aplicação de tarefas com foco em produtividade, organização do dia a dia e interação objetiva.",
-    accent: "#c6c0b0",
-    topic: "Produtividade",
+      "Aplicação de tarefas com login, cadastro, organização por dia da semana e fluxo simples para planejar a rotina.",
+    liveUrl: "https://oquevoufazerhoje.netlify.app/",
+    accent: "#8b5cf6",
+    topic: "Organização pessoal",
+  },
+  "site-demo": {
+    name: "Demonstração Aluguel",
+    summary:
+      "Landing page para aluguel de espaços de eventos, com seções de ambientes, planos de locação e CTA direto para reserva.",
+    liveUrl: "https://demonstracaoaluguel.netlify.app/",
+    accent: "#f59e0b",
+    topic: "Locação de espaços",
+    featured: true,
+  },
+  "site-demo-2": {
+    name: "Demonstração Logistica",
+    summary:
+      "Painel de demonstração para gestão logística, com rastreamento de entregas, controle de rotas e status de pedidos.",
+    accent: "#34d399",
+    topic: "Logística",
+  },
+  portfolio: {
+    hidden: true,
   },
 };
 
@@ -28,7 +47,7 @@ const fallbackProjects = [
     updatedAt: "2026-07-02T02:24:50Z",
     stars: 0,
     tech: ["HTML5", "CSS3", "JavaScript", "Netlify", "GitHub", "Responsive UI"],
-    accent: "#b7c7d6",
+    accent: "#22d3ee",
     topic: "Catálogo web",
   },
   {
@@ -36,13 +55,39 @@ const fallbackProjects = [
     rawName: "lista-de-afazeres",
     summary:
       "Aplicação de tarefas com foco em produtividade, organização do dia a dia e interação objetiva.",
-    liveUrl: "https://arthur-ramos-creator.github.io/lista-de-afazeres/",
+    liveUrl: "https://oquevoufazerhoje.netlify.app/",
     sourceUrl: "https://github.com/Arthur-Ramos-creator/lista-de-afazeres",
-    updatedAt: "2026-06-24T21:34:56Z",
+    updatedAt: "2026-08-03T01:33:49Z",
     stars: 0,
     tech: ["HTML5", "CSS3", "JavaScript", "GitHub Pages", "GitHub", "Responsive UI"],
-    accent: "#c6c0b0",
-    topic: "Produtividade",
+    accent: "#8b5cf6",
+    topic: "Organização pessoal",
+  },
+  {
+    name: "Demonstração Aluguel",
+    rawName: "site-demo",
+    summary:
+      "Landing page para aluguel de espaços de eventos, com seções de ambientes, planos de locação e CTA direto para reserva.",
+    liveUrl: "https://demonstracaoaluguel.netlify.app/",
+    sourceUrl: "https://github.com/Arthur-Ramos-creator/site-demo",
+    updatedAt: "2026-08-03T01:22:27Z",
+    stars: 0,
+    tech: ["HTML5", "CSS3", "JavaScript", "Netlify", "GitHub", "Responsive UI"],
+    accent: "#f59e0b",
+    topic: "Locação de espaços",
+  },
+  {
+    name: "Demonstração Logistica",
+    rawName: "site-demo-2",
+    summary:
+      "Painel de demonstração para gestão logística, com rastreamento de entregas, controle de rotas e status de pedidos.",
+    liveUrl: "https://Arthur-Ramos-creator.github.io/site-demo-2/",
+    sourceUrl: "https://github.com/Arthur-Ramos-creator/site-demo-2",
+    updatedAt: "2026-08-03T01:53:14Z",
+    stars: 0,
+    tech: ["HTML5", "CSS3", "JavaScript", "GitHub Pages", "GitHub", "Responsive UI"],
+    accent: "#34d399",
+    topic: "Logística",
   },
 ];
 
@@ -141,7 +186,7 @@ function formatRepoName(name) {
 }
 
 function pickAccent(key) {
-  const palette = ["#b7c7d6", "#c6c0b0", "#b8c6b2", "#c6d2df", "#d4c9b8"];
+  const palette = ["#22d3ee", "#8b5cf6", "#34d399", "#38bdf8", "#f59e0b"];
   const total = [...key].reduce((sum, char) => sum + char.charCodeAt(0), 0);
   return palette[total % palette.length];
 }
@@ -205,12 +250,32 @@ function buildTechList(repo, languageKeys, override) {
   return [...new Set([...mappedLanguages, ...derived])].slice(0, 6);
 }
 
+function pickFeaturedRepos(repos, limit = 6) {
+  const visibleRepos = repos.filter((repo) => {
+    const override = projectOverrides[repo.name];
+    return !repo.fork && !repo.archived && !override?.hidden;
+  });
+  const featuredNames = Object.entries(projectOverrides)
+    .filter(([, override]) => override.featured)
+    .map(([name]) => name);
+
+  if (!featuredNames.length) {
+    return visibleRepos.slice(0, limit);
+  }
+
+  const featuredSet = new Set(featuredNames);
+  const featuredRepos = visibleRepos.filter((repo) => featuredSet.has(repo.name));
+  const remainingRepos = visibleRepos.filter((repo) => !featuredSet.has(repo.name));
+
+  return [...featuredRepos, ...remainingRepos].slice(0, limit);
+}
+
 function mapRepoToProject(repo, languages) {
   const override = projectOverrides[repo.name] ?? {};
   const tech = buildTechList(repo, languages, override);
 
   return {
-    name: formatRepoName(repo.name),
+    name: override.name ?? formatRepoName(repo.name),
     rawName: repo.name,
     summary: override.summary ?? repo.description ?? defaultSummary(repo),
     liveUrl: deriveLiveUrl(repo, override),
@@ -286,8 +351,8 @@ function renderProjects(projects) {
             </div>
 
             <div class="project-links">
-              <a class="project-link project-link-primary ${project.liveUrl ? "" : "is-disabled"}" href="${escapeHtml(project.liveUrl || "#")}" ${project.liveUrl ? 'target="_blank" rel="noreferrer"' : 'aria-disabled="true"'}>
-                ${project.liveUrl ? "Ver Projeto On-line" : "Demo em breve"}
+              <a class="project-link project-link-primary ${project.liveUrl ? "" : "is-disabled"}" href="${escapeHtml(project.liveUrl || "#")}" ${project.liveUrl ? 'target="_blank" rel="noreferrer"' : "aria-disabled=\"true\""}>
+                Ver Projeto On-line
               </a>
               <a class="project-link" href="${escapeHtml(project.sourceUrl)}" target="_blank" rel="noreferrer">
                 Código Fonte
@@ -371,14 +436,7 @@ async function fetchProjects() {
 
   const repos = await response.json();
 
-  const filteredRepos = repos
-    .filter(
-      (repo) =>
-        !repo.fork &&
-        !repo.archived &&
-        !excludedRepoNames.has(repo.name.trim().toLowerCase())
-    )
-    .slice(0, 6);
+  const filteredRepos = pickFeaturedRepos(repos);
 
   const projects = await Promise.all(
     filteredRepos.map(async (repo) => {
